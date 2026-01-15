@@ -1,0 +1,146 @@
+{
+  "$schema": "http://json-schema.org/draft-07/schema#",
+  "title": "MinuteWork App Manifest",
+  "description": "Machine-readable manifest for AI-generated MinuteWork apps",
+  "type": "object",
+  "required": ["version", "name", "slug", "pages", "navigation", "components"],
+  "properties": {
+    "$schema": {
+      "type": "string"
+    },
+    "version": {
+      "type": "string",
+      "description": "Manifest schema version"
+    },
+    "name": {
+      "type": "string",
+      "description": "Human-readable app name"
+    },
+    "slug": {
+      "type": "string",
+      "pattern": "^[a-z0-9-]+$",
+      "description": "URL-safe app identifier"
+    },
+    "description": {
+      "type": "string"
+    },
+    "generatedAt": {
+      "type": ["string", "null"],
+      "format": "date-time",
+      "description": "When the app was first generated"
+    },
+    "lastModified": {
+      "type": ["string", "null"],
+      "format": "date-time",
+      "description": "Last modification timestamp"
+    },
+    "scaffold": {
+      "type": "object",
+      "properties": {
+        "version": { "type": "string" },
+        "repo": { "type": "string" }
+      }
+    },
+    "theme": {
+      "type": "object",
+      "properties": {
+        "active": { "type": "string" },
+        "available": {
+          "type": "array",
+          "items": { "type": "string" }
+        }
+      }
+    },
+    "engines": {
+      "type": "object",
+      "description": "MinuteWork engines used by this app",
+      "properties": {
+        "required": {
+          "type": "array",
+          "items": { "type": "string" },
+          "description": "Engines that must be available"
+        },
+        "optional": {
+          "type": "array",
+          "items": { "type": "string" },
+          "description": "Engines used if available"
+        }
+      }
+    },
+    "features": {
+      "type": "object",
+      "description": "Feature flags",
+      "additionalProperties": { "type": "boolean" }
+    },
+    "pages": {
+      "type": "array",
+      "items": {
+        "type": "object",
+        "required": ["name", "route", "file"],
+        "properties": {
+          "name": { "type": "string" },
+          "route": { "type": "string" },
+          "file": { "type": "string" },
+          "description": { "type": "string" },
+          "generated": {
+            "type": "boolean",
+            "description": "True if AI-generated, false if scaffold default"
+          },
+          "dataSources": {
+            "type": "array",
+            "items": { "type": "string" },
+            "description": "API endpoints this page reads from"
+          },
+          "actions": {
+            "type": "array",
+            "items": { "type": "string" },
+            "description": "Workforce goals or API mutations this page triggers"
+          }
+        }
+      }
+    },
+    "navigation": {
+      "type": "array",
+      "items": {
+        "type": "object",
+        "required": ["label", "href", "icon"],
+        "properties": {
+          "label": { "type": "string" },
+          "href": { "type": "string" },
+          "icon": { "type": "string" },
+          "section": { "type": ["string", "null"] },
+          "badge": { "type": ["string", "number", "null"] }
+        }
+      }
+    },
+    "components": {
+      "type": "object",
+      "properties": {
+        "ui": {
+          "type": "array",
+          "items": { "type": "string" },
+          "description": "Built-in UI components from scaffold"
+        },
+        "custom": {
+          "type": "array",
+          "items": { "type": "string" },
+          "description": "AI-generated custom components"
+        }
+      }
+    },
+    "apiEndpoints": {
+      "type": "object",
+      "description": "API endpoints the app uses",
+      "properties": {
+        "workforce": {
+          "type": "object",
+          "additionalProperties": { "type": "string" }
+        },
+        "resources": {
+          "type": "object",
+          "additionalProperties": { "type": "string" }
+        }
+      }
+    }
+  }
+}

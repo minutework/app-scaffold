@@ -1,0 +1,185 @@
+{
+  "$schema": "./app-manifest.schema.json",
+  "version": "1.0.0",
+  "name": "My App",
+  "slug": "my-app",
+  "description": "AI-generated application",
+  "branding": {
+    "companyName": "App Name",
+    "tagline": "Your tagline goes here",
+    "description": "A brief description of what your app does and the value it provides to users.",
+    "logo": {
+      "text": "A",
+      "icon": null
+    },
+    "features": [
+      {
+        "icon": "Zap",
+        "title": "Feature One",
+        "description": "Describe the first key feature or benefit of your app"
+      },
+      {
+        "icon": "Clock",
+        "title": "Feature Two",
+        "description": "Describe the second key feature or benefit of your app"
+      },
+      {
+        "icon": "Shield",
+        "title": "Feature Three",
+        "description": "Describe the third key feature or benefit of your app"
+      }
+    ],
+    "cta": {
+      "primary": "Get Started",
+      "secondary": "Sign In"
+    },
+    "auth": {
+      "signInTitle": "Welcome back",
+      "signInDescription": "Sign in to your account to continue",
+      "signUpTitle": "Create an account",
+      "signUpDescription": "Get started today",
+      "forgotPasswordTitle": "Reset your password",
+      "forgotPasswordDescription": "Enter your email and we'll send you a reset link"
+    },
+    "footer": {
+      "copyright": "© {year} Your Company. All rights reserved."
+    },
+    "links": {
+      "terms": "/terms",
+      "privacy": "/privacy"
+    }
+  },
+  "generatedAt": null,
+  "lastModified": "2026-01-15T02:40:48.994Z",
+  "scaffold": {
+    "version": "0.1.0",
+    "repo": "minutework/app-scaffold"
+  },
+  "theme": {
+    "active": "default",
+    "available": [
+      "default",
+      "dark",
+      "brand-example"
+    ]
+  },
+  "engines": {
+    "required": [],
+    "optional": []
+  },
+  "features": {
+    "workforceChat": false,
+    "notifications": false,
+    "darkMode": true
+  },
+  "pages": [
+    {
+      "name": "Landing",
+      "route": "/",
+      "file": "src/pages/Landing.tsx",
+      "description": "Public landing/marketing page",
+      "generated": false,
+      "dataSources": [],
+      "actions": [],
+      "public": true
+    },
+    {
+      "name": "SignIn",
+      "route": "/signin",
+      "file": "src/pages/SignIn.tsx",
+      "description": "User sign in page",
+      "generated": false,
+      "dataSources": [],
+      "actions": [
+        "/api/v1/auth/login/"
+      ],
+      "public": true
+    },
+    {
+      "name": "SignUp",
+      "route": "/signup",
+      "file": "src/pages/SignUp.tsx",
+      "description": "User registration page",
+      "generated": false,
+      "dataSources": [],
+      "actions": [
+        "/api/v1/auth/register/"
+      ],
+      "public": true
+    },
+    {
+      "name": "ForgotPassword",
+      "route": "/forgot-password",
+      "file": "src/pages/ForgotPassword.tsx",
+      "description": "Password reset request page",
+      "generated": false,
+      "dataSources": [],
+      "actions": [
+        "/api/v1/auth/forgot-password/"
+      ],
+      "public": true
+    },
+    {
+      "name": "Dashboard",
+      "route": "/dashboard",
+      "file": "src/pages/Home.tsx",
+      "description": "Dashboard/home page (authenticated)",
+      "generated": false,
+      "dataSources": [],
+      "actions": []
+    },
+    {
+      "name": "NotFound",
+      "route": "*",
+      "file": "src/pages/NotFound.tsx",
+      "description": "404 error page",
+      "generated": false,
+      "dataSources": [],
+      "actions": []
+    }
+  ],
+  "navigation": [
+    {
+      "label": "Dashboard",
+      "href": "/dashboard",
+      "icon": "Home",
+      "section": null
+    },
+    {
+      "label": "Settings",
+      "href": "/settings",
+      "icon": "Settings",
+      "section": "Settings"
+    }
+  ],
+  "components": {
+    "ui": [
+      "Button",
+      "Card",
+      "CardHeader",
+      "CardTitle",
+      "CardDescription",
+      "CardContent",
+      "CardFooter",
+      "Input",
+      "Badge",
+      "Toast"
+    ],
+    "custom": []
+  },
+  "apiEndpoints": {
+    "auth": {
+      "me": "/api/v1/auth/me/",
+      "login": "/api/v1/auth/login/",
+      "register": "/api/v1/auth/register/",
+      "forgotPassword": "/api/v1/auth/forgot-password/",
+      "logout": "/api/v1/auth/logout/"
+    },
+    "workforce": {
+      "do": "/api/v1/workforce/do/",
+      "runs": "/api/v1/workforce/runs/",
+      "runDetail": "/api/v1/workforce/runs/{id}/"
+    },
+    "resources": {}
+  }
+}
